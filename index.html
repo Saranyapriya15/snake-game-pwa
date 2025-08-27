@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>F•R•I•E•N•D•S Snake</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#382B21" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="description" content="Friends-themed Snake with music, obstacles, and power-ups. Installable PWA." />
+  <link rel="preload" as="image" href="assets/coffee-bg.png">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">
+      <span>F</span><i class="dot red">•</i><span>R</span><i class="dot yellow">•</i><span>I</span><i class="dot blue">•</i><span>E</span><i class="dot yellow">•</i><span>N</span><i class="dot blue">•</i><span>D</span><i class="dot red">•</i><span>S</span>
+      <small class="subtitle">Snake</small>
+    </div>
+    <div class="controls">
+      <button id="btnStart" class="btn">Play</button>
+      <button id="btnPause" class="btn">Pause</button>
+      <button id="btnReset" class="btn outline">Reset</button>
+      <button id="btnMusic" class="btn">Music ♫</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="left">
+      <canvas id="game" width="600" height="600" aria-label="Game canvas" role="img"></canvas>
+    </section>
+    <section class="right">
+      <div class="card">
+        <h2>Stats</h2>
+        <p>Score: <span id="score">0</span></p>
+        <p>Level: <span id="level">1</span></p>
+        <p>Speed: <span id="speed">1x</span></p>
+        <p>Best: <span id="best">0</span></p>
+      </div>
+      <div class="card">
+        <h2>Power-Ups</h2>
+        <ul>
+          <li>☕ Coffee: +5 points</li>
+          <li>⚡ Pivot Boost: +60% speed (10s)</li>
+          <li>🛡️ Smelly Cat: pass through obstacles (6s)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>How to Play</h2>
+        <ul>
+          <li>Arrow keys / WASD to move</li>
+          <li>Swipe on mobile</li>
+          <li>Avoid walls and your tail</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Install from your browser menu • Works offline</small>
+  </footer>
+
+  <audio id="bgm" src="assets/background_music.wav" loop preload="auto"></audio>
+  <audio id="sfxPower" src="assets/power.wav" preload="auto"></audio>
+
+  <script src="game.js"></script>
+  <script>
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+</body>
+</html>
